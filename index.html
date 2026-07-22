@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#05042e" />
+    <meta
+      name="description"
+      content="A responsive weather dashboard with live city and country search."
+    />
+    <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png" />
+    <link rel="stylesheet" href="./style.css" />
+    <title>Weather Now</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="./index.html" aria-label="Weather Now home">
+          <img src="./assets/images/logo.svg" alt="Weather Now" />
+        </a>
+
+        <details class="units-menu" id="units-menu">
+          <summary class="units-trigger">
+            <span class="settings-icon" aria-hidden="true">⚙</span>
+            <span>Units</span>
+            <span class="chevron" aria-hidden="true">⌄</span>
+          </summary>
+          <div class="units-panel">
+            <p class="units-title">Units</p>
+
+            <div class="unit-group">
+              <span class="unit-label">Temperature</span>
+              <div class="unit-options" role="radiogroup" aria-label="Temperature unit">
+                <button class="unit-option is-active" type="button" data-unit-type="temperature" data-unit="c" aria-pressed="true">
+                  Celsius (°C)
+                </button>
+                <button class="unit-option" type="button" data-unit-type="temperature" data-unit="f" aria-pressed="false">
+                  Fahrenheit (°F)
+                </button>
+              </div>
+            </div>
+
+            <div class="unit-group">
+              <span class="unit-label">Wind Speed</span>
+              <div class="unit-options" role="radiogroup" aria-label="Wind speed unit">
+                <button class="unit-option is-active" type="button" data-unit-type="wind" data-unit="kmh" aria-pressed="true">
+                  km/h
+                </button>
+                <button class="unit-option" type="button" data-unit-type="wind" data-unit="mph" aria-pressed="false">
+                  mph
+                </button>
+              </div>
+            </div>
+
+            <div class="unit-group">
+              <span class="unit-label">Precipitation</span>
+              <div class="unit-options" role="radiogroup" aria-label="Precipitation unit">
+                <button class="unit-option is-active" type="button" data-unit-type="precipitation" data-unit="mm" aria-pressed="true">
+                  Millimeters (mm)
+                </button>
+                <button class="unit-option" type="button" data-unit-type="precipitation" data-unit="in" aria-pressed="false">
+                  Inches (in)
+                </button>
+              </div>
+            </div>
+          </div>
+        </details>
+      </header>
+
+      <main>
+        <h1>How’s the sky looking today?</h1>
+
+        <form class="search-form" id="search-form" role="search" autocomplete="off">
+          <div class="search-field">
+            <label class="sr-only" for="location-search">Search for a city or country</label>
+            <span class="search-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="m20 20-4-4"></path>
+              </svg>
+            </span>
+            <input id="location-search" name="location" type="search" placeholder="Search for a place..." spellcheck="false" aria-autocomplete="list" aria-controls="search-suggestions" aria-expanded="false" />
+            <div class="suggestions" id="search-suggestions" role="listbox" hidden></div>
+          </div>
+          <button class="search-button" id="search-button" type="submit">
+            <span class="search-button-label">Search</span>
+            <span class="button-spinner" aria-hidden="true"></span>
+          </button>
+        </form>
+        <p class="search-status" id="search-status" aria-live="polite"></p>
+
+        <div class="weather-layout">
+          <section class="weather-main" aria-label="Current and daily weather">
+            <article class="today-card">
+              <div class="today-copy">
+                <h2 id="location-name">Berlin, Germany</h2>
+                <p id="location-date">Tuesday, August 5, 2025</p>
+              </div>
+              <div class="today-reading">
+                <img id="current-icon" src="./assets/images/icon-sunny.webp" alt="Sunny" />
+                <div class="current-temperature"><span id="current-temperature">20</span><sup>°</sup></div>
+              </div>
+              <p class="sr-only" id="current-description">Sunny</p>
+            </article>
+
+            <div class="metrics-grid" aria-label="Current conditions">
+              <article class="metric-card">
+                <p>Feels Like</p>
+                <strong id="feels-like">18°</strong>
+              </article>
+              <article class="metric-card">
+                <p>Humidity</p>
+                <strong id="humidity">46%</strong>
+              </article>
+              <article class="metric-card">
+                <p>Wind</p>
+                <strong id="wind-speed">14 km/h</strong>
+              </article>
+              <article class="metric-card">
+                <p>Precipitation</p>
+                <strong id="precipitation">0 mm</strong>
+              </article>
+            </div>
+
+            <section class="daily-section" aria-labelledby="daily-title">
+              <div class="section-heading">
+                <h2 id="daily-title">Daily forecast</h2>
+                <span class="section-note">7 day outlook</span>
+              </div>
+              <div class="daily-grid" id="daily-forecast"></div>
+            </section>
+          </section>
+
+          <aside class="hourly-card" aria-labelledby="hourly-title">
+            <div class="hourly-heading">
+              <h2 id="hourly-title">Hourly forecast</h2>
+              <label class="day-picker">
+                <span class="sr-only">Choose forecast day</span>
+                <select id="hourly-day-select"></select>
+              </label>
+            </div>
+            <div class="hourly-list" id="hourly-list"></div>
+          </aside>
+        </div>
+      </main>
+    </div>
+
+    <script src="./script.js" defer></script>
+  </body>
+</html>
